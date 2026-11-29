@@ -1,0 +1,8 @@
+# secrets
+.env
+.env.*
+!.env.example
+# dependencies / logs / OS
+node_modules
+*.log
+.DS_Store

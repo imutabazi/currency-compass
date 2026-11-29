@@ -1,0 +1,13 @@
+[Unit]
+Description=Currency Compass
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/currency-compass
+ExecStart=/usr/bin/node server.js
+EnvironmentFile=/opt/currency-compass/.env
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

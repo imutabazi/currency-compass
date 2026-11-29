@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Compass</title>
+  <meta name="description" content="Convert money and compare live exchange rates for 160+ currencies">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232540D9'/%3E%3Cpath d='M16 6l4 10-4-10z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Currency Compass</h1>
+      <p class="lede">Convert an amount, then search, filter and sort live rates for every supported currency.</p>
+    </header>
+    <div id="banner" class="banner" role="alert" hidden>
+      <span id="banner-text"></span>
+      <button id="retry" type="button">Try again</button>
+    </div>
+    <main>
+      <section class="converter" aria-label="Currency converter">
+        <p id="from-line" class="from-line" aria-live="polite">Loading rates</p>
+        <p id="result" class="result">&nbsp;</p>
+        <p id="rate-line" class="rate-line"></p>
+        <div class="controls">
+          <label>Amount<input type="number" id="amount" min="0" step="any" value="100" inputmode="decimal"></label>
+          <label>From<select id="from" disabled></select></label>
+          <button type="button" id="swap">Swap</button>
+          <label>To<select  id="to" disabled></select></label>
+        </div>
+      </section>
+      <section aria-labelledby="table-h">
+        <h2 id="table-h">All rates against <span id="base-label">USD</span></h2>
+        <div class="toolbar">
+          <label>Search
+            <input type="search" id="search" placeholder="Code or name, e.g. rwf or franc" autocomplete="off">
+          </label>
+          <label >Show
+            <select id="filter">
+              <option value="all">All currencies</option>
+              <option value="favs">My favorites</option>
+              <option value="stronger">Worth more than the base</option>
+              <option value="weaker">Worth less than the base</option>
+            </select>
+          </label>
+          <button type="button" id="refresh">Refresh rates</button>
+        </div>
+        <p id="count" class="count" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Favorite</span></th>
+                <th scope="col" data-sort="code" aria-sort="ascending"><button type="button">Code</button></th>
+                <th scope="col" data-sort="name"><button type="button">Currency</button></th>
+                <th scope="col" data-sort="rate" class="num"><button type="button">Rate for 1 <span class="base-unit">USD</span></button></th>
+                <th scope="col" class="num">Your amount</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p id="updated"></p>
+      <p id="served-by"></p>
+      <p><a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a></p>
+    </footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

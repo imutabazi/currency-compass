@@ -1,0 +1,27 @@
+services:
+  web-01:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_NAME: web-01
+      HOST: 0.0.0.0
+    restart: unless-stopped
+  
+  web-02:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_NAME: web-02
+      HOST: 0.0.0.0
+    restart: unless-stopped
+  
+  lb:
+    image: haproxy:2.9-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./deploy/haproxy.compose.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - web-01
+      - web-02
+    restart: unless-stopped
