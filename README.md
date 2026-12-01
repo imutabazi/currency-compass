@@ -9,8 +9,8 @@ Convert an amount between 160+ currencies, then search, filter and sort every ra
 https://16.60.113.174 |
 | Web01 | http://13.40.85.82 |
 | Web02 | http://35.179.127.188 |
-| **Demo video** |
-https:// |
+| **Demo video** | https://youtu.be/wjjT_tVur40 |
+| **Deployed Link** |
 | Credentials | None. No login is required. The API key is supplied in the submission comment. |
 
 ## Features
